@@ -145,10 +145,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.command' | grep -q '^gh pr create' && echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"Draft PR 作成完了。fork サブエージェントでコードレビューを実行してください。\"}}' || true"
-          },
-          {
-            "type": "command",
             "command": "jq -r '.tool_input.command' | grep -qE '^git push' && echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"pushしました。現在のブランチにOpenなPRがあれば、gh pr view --json body でbodyを取得し、今回の差分（実装内容・QA項目など）が反映されているか確認し、必要なら更新してください。\"}}' || true"
           }
         ]
