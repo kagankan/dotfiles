@@ -191,6 +191,17 @@
   "env": {
     "CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL": "1"
   },
+  "enabledPlugins": {
+    "modern-web-guidance@googlechrome": true
+  },
+  "extraKnownMarketplaces": {
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
+      }
+    }
+  },
   "language": "日本語",
   "effortLevel": "medium",
   "skipDangerousModePermissionPrompt": true,

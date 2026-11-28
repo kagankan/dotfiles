@@ -85,6 +85,8 @@ mise trust ~/<作業ディレクトリ>/mise.toml
 `settings.machine.json` を repo の外（`~/.claude/` 直下）に置くのは、repo を消して clone し直してもマシン固有設定が残るようにするため。初回は `claude/settings.machine.json` をテンプレとして copy-once する。
 
 - 共有したい設定は `claude/settings.json` に書く。マシン固有の値は `~/.claude/settings.machine.json` に書く
+- プラグインも同じで、全マシンに入れるものは `claude/settings.json` の `enabledPlugins` と `extraKnownMarketplaces` に書く。宣言があれば、Claude Code が起動後にマーケットプレイスの取得とプラグインのインストールを行う
+  - `/plugin install` は生成物の `~/.claude/settings.json` に直接書き込むため、次の bootstrap で消える。入れたら共有側か machine 側に移す（取りこぼしは `mise run dotfiles-status` の差分で気づける）
 - どちらを変えても `mise bootstrap`（または `mise run bootstrap`）で再マージする
 - 乖離チェックは `mise run dotfiles-status`（`mise bootstrap dotfiles status` は symlink のみが対象で、生成物のこのファイルは見ない）
 - jq の `*` はオブジェクトを再帰マージするが**配列は後勝ち**。`permissions.allow` 等の配列は共有側に集約し、machine 側では持たない
