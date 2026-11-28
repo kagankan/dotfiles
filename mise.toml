@@ -16,6 +16,7 @@ CLAUDE_SETTINGS_LAYERS = "claude/settings.json"
 "~/.claude/hooks/no-git-c-flag.sh" = "claude/hooks/no-git-c-flag.sh"
 "~/.claude/hooks/no-compound-commands.sh" = "claude/hooks/no-compound-commands.sh"
 "~/.claude/hooks/check-github-autolink.sh" = "claude/hooks/check-github-autolink.sh"
+"~/.claude/hooks/no-english-response.jq" = "claude/hooks/no-english-response.jq"
 "~/.claude/scripts/session-dir.sh" = "claude/scripts/session-dir.sh"
 "~/.claude/scripts/notify-toggle.sh" = "claude/scripts/notify-toggle.sh"
 # skill はディレクトリ単位で symlink する（SKILL.md 以外の補助ファイルが増えても宣言を変えずに済む）。
