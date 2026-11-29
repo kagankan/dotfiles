@@ -1,2 +1,5 @@
 # マシン固有の mise 設定（settings.json テンプレートの vars 上書き等）
 mise.local.toml
+
+# ~/.config/karabiner をこのディレクトリへの symlink にしているため、Karabiner が書き出す自動バックアップがここに溜まる
+karabiner/automatic_backups/

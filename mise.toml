@@ -23,7 +23,10 @@ CLAUDE_SETTINGS_LAYERS = "claude/settings.json"
 "~/.claude/hooks/notify-complete.sh" = "claude/hooks/notify-complete.sh"
 "~/.claude/hooks/notify-waiting.sh" = "claude/hooks/notify-waiting.sh"
 # macOS 専用（WSL では未使用の symlink ができるだけで無害）
-"~/.config/karabiner/karabiner.json" = "karabiner/karabiner.json"
+# karabiner.json 単体ではなくディレクトリごと symlink する。ファイル単体の symlink だと、
+# Karabiner が親ディレクトリを監視しているため変更を検知できず、GUI で保存すると
+# symlink が実ファイルに置き換わって repo との乖離に気づけなくなるため。
+"~/.config/karabiner" = "karabiner"
 
 # mise bootstrap の最終段で自動実行されるタスク。
 # マシン固有の設定ファイルは symlink にせず、存在しない場合のみテンプレからコピーする
