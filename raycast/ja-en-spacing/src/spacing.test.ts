@@ -64,7 +64,22 @@ describe("insertSpaces", () => {
       insertSpaces("（参考：https://example.com）とGitHubのPRを見る"),
       "（参考：https://example.com）と GitHub の PR を見る",
     );
-    assert.equal(insertSpaces("詳細は<https://example.com>とIssueを参照"), "詳細は<https://example.com>と Issue を参照");
+  });
+
+  it("山括弧で囲んだ URL は山括弧ごと変えず、前後の和文との間に入る", () => {
+    assert.equal(insertSpaces("詳細は<https://example.com>とIssueを参照"), "詳細は <https://example.com> と Issue を参照");
+    assert.equal(
+      insertSpaces("<https://example.com/wiki/A（B版）>を参照"),
+      "<https://example.com/wiki/A（B版）> を参照",
+    );
+  });
+
+  it("閉じていない山括弧や HTML タグは、山括弧で囲んだ URL として扱わない", () => {
+    assert.equal(insertSpaces("詳細は<https://example.com を参照"), "詳細は<https://example.com を参照");
+    assert.equal(
+      insertSpaces("リンクは<a href=\"https://example.com\">ここ</a>です"),
+      "リンクは<a href=\"https://example.com\">ここ</a>です",
+    );
   });
 
   it("URL の直後に区切りなしで続く文字は、次の空白まで変えない", () => {
