@@ -322,6 +322,10 @@
                             "to": [{ "key_code": "left_control" }]
                         },
                         {
+                            "from": { "key_code": "japanese_pc_katakana" },
+                            "to": [{ "key_code": "f18" }]
+                        },
+                        {
                             "from": { "key_code": "japanese_pc_nfer" },
                             "to": [{ "key_code": "japanese_eisuu" }]
                         },
