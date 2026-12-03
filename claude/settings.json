@@ -134,6 +134,10 @@
           },
           {
             "type": "command",
+            "command": "bash \"$HOME\"/.claude/hooks/check-github-autolink.sh"
+          },
+          {
+            "type": "command",
             "command": "CMD=$(cat | jq -r '.tool_input.command // empty' 2>/dev/null); if echo \"$CMD\" | grep -qE '(^|[;&|] *)npx '; then echo 'npx は使わないでください。代わりに pnpm exec を使用してください。' >&2; exit 2; fi"
           }
         ]
