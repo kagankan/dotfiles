@@ -24,7 +24,7 @@
   - `claude/CLAUDE.local.md` — マシン固有の指示書テンプレ（共通側が `@CLAUDE.local.md` で読み込む）
 - `git/` — グローバル gitignore（→ `~/.config/git/ignore`）
 - `karabiner/` — Karabiner-Elements の設定、外部キーボード向けリマップ（→ `~/.config/karabiner/`）
-- `mozkey/` — 日本語入力 Mozkey のキー設定のメモ（配布しない。理由は `mozkey/README.md`）
+- `mozkey/` — 日本語入力 Mozkey のキー設定のメモと、ひらがなに固定する語のユーザー辞書（bootstrap では配布しない。理由と取り込み方は `mozkey/README.md`）
 - `raycast/<拡張名>/` — Raycast の拡張（symlink では配布しない。各拡張の README の手順で Raycast に読み込む）
 - `zsh/` — シェル設定の共通部分（`zsh/zshrc-shared.zsh` → `~/.config/zsh/shared.zsh`。`~/.zshrc` はツールが自動追記するため管理外にし、そこから source する）
 - `wsl/` — WSL のグローバル設定（Windows 側に置くファイルのため手動で配置）
